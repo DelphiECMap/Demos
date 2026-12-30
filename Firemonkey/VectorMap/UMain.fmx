@@ -1,0 +1,222 @@
+object Form36: TForm36
+  Left = 0
+  Top = 0
+  Caption = 'Form36'
+  ClientHeight = 480
+  ClientWidth = 640
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object pMenu: TPanel
+    Align = Top
+    Padding.Left = 7.000000000000000000
+    Padding.Top = 7.000000000000000000
+    Padding.Right = 7.000000000000000000
+    Padding.Bottom = 7.000000000000000000
+    Size.Width = 640.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object cbStyles: TComboBox
+      Align = Client
+      Items.Strings = (
+        'OSM Colorful'
+        'OSM Natural'
+        'OSM Muted'
+        'OSM Gray'
+        'OSM Toner'
+        'OpenFreeMap Bright'
+        'OpenFreeMap Liberty')
+      Margins.Right = 7.000000000000000000
+      Size.Width = 474.000000000000000000
+      Size.Height = 27.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      OnChange = cbStylesChange
+    end
+    object sImport: TButton
+      Align = Right
+      Padding.Left = 4.000000000000000000
+      Padding.Top = 4.000000000000000000
+      Padding.Right = 4.000000000000000000
+      Padding.Bottom = 4.000000000000000000
+      Position.X = 488.000000000000000000
+      Position.Y = 7.000000000000000000
+      Size.Width = 145.000000000000000000
+      Size.Height = 27.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Import Style'
+      OnClick = sImportClick
+    end
+  end
+  object pMap: TPanel
+    Align = Client
+    Size.Width = 640.000000000000000000
+    Size.Height = 439.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+  end
+  object map: TECNativeMap
+    Touch.InteractiveGestures = [Zoom, Rotate, DoubleTap]
+    HideShapesWhenZoom = False
+    HideShapesWhenWaitingTile = False
+    DblClickZoom = True
+    MouseWheelZoom = True
+    latitude = 43.232951000000000000
+    longitude = 0.078081999999994910
+    Reticle = False
+    ReticleColor = claBlack
+    ZoomScaleFactor = 0
+    NumericalZoom = 14.000000000000000000
+    DragRect = drNone
+    Draggable = True
+    FullZoomAfterGestureZoom = False
+    TwoOrMoreFingers = False
+    OnlyOneOpenInfoWindow = False
+    WaitingForDestruction = False
+    Active = True
+    NbrThreadTile = ttFour
+    OnMapDragEnd = mapMapDragEnd
+    Align = Client
+    Cursor = crDefault
+    TabOrder = 2
+    ClipChildren = True
+    Size.Width = 640.000000000000000000
+    Size.Height = 439.000000000000000000
+    Size.PlatformDefault = False
+    object pImport: TPanel
+      Align = Client
+      Size.Width = 640.000000000000000000
+      Size.Height = 439.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 0
+      object pImportBtn: TPanel
+        Align = Bottom
+        Padding.Left = 7.000000000000000000
+        Padding.Top = 7.000000000000000000
+        Padding.Right = 7.000000000000000000
+        Padding.Bottom = 7.000000000000000000
+        Position.Y = 392.000000000000000000
+        Size.Width = 640.000000000000000000
+        Size.Height = 47.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object btOkStyle: TButton
+          Align = Right
+          Padding.Left = 4.000000000000000000
+          Padding.Top = 4.000000000000000000
+          Padding.Right = 4.000000000000000000
+          Padding.Bottom = 4.000000000000000000
+          Margins.Right = 7.000000000000000000
+          Position.X = 336.000000000000000000
+          Position.Y = 7.000000000000000000
+          Size.Width = 145.000000000000000000
+          Size.Height = 33.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'OK'
+          OnClick = btOkStyleClick
+        end
+        object btCancelStyle: TButton
+          Align = Right
+          Padding.Left = 4.000000000000000000
+          Padding.Top = 4.000000000000000000
+          Padding.Right = 4.000000000000000000
+          Padding.Bottom = 4.000000000000000000
+          Position.X = 488.000000000000000000
+          Position.Y = 7.000000000000000000
+          Size.Width = 145.000000000000000000
+          Size.Height = 33.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Cancel'
+          OnClick = btCancelStyleClick
+        end
+        object btClear: TButton
+          Align = Left
+          Padding.Left = 4.000000000000000000
+          Padding.Top = 4.000000000000000000
+          Padding.Right = 4.000000000000000000
+          Padding.Bottom = 4.000000000000000000
+          Margins.Right = 7.000000000000000000
+          Position.X = 7.000000000000000000
+          Position.Y = 7.000000000000000000
+          Size.Width = 145.000000000000000000
+          Size.Height = 33.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Clear'
+          OnClick = btClearClick
+        end
+      end
+      object SourceStyle: TMemo
+        Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+        DataDetectorTypes = []
+        Align = Client
+        Margins.Left = 7.000000000000000000
+        Margins.Top = 7.000000000000000000
+        Margins.Right = 7.000000000000000000
+        Margins.Bottom = 7.000000000000000000
+        Size.Width = 626.000000000000000000
+        Size.Height = 321.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Viewport.Width = 622.000000000000000000
+        Viewport.Height = 317.000000000000000000
+      end
+      object pStyleHelp: TPanel
+        Align = Top
+        Margins.Left = 7.000000000000000000
+        Margins.Right = 7.000000000000000000
+        Position.X = 7.000000000000000000
+        Size.Width = 626.000000000000000000
+        Size.Height = 57.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        object Label1: TLabel
+          Align = Top
+          StyledSettings = [Family, Style, FontColor]
+          Margins.Left = 7.000000000000000000
+          Margins.Top = 7.000000000000000000
+          Margins.Right = 7.000000000000000000
+          Margins.Bottom = 7.000000000000000000
+          Position.X = 7.000000000000000000
+          Position.Y = 7.000000000000000000
+          Size.Width = 612.000000000000000000
+          Size.Height = 17.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 14.000000000000000000
+          Text = 
+            'Specify a URL, a local file, or the contents of a MapLibre-compa' +
+            'tible style in TileJSON format'
+          TabOrder = 0
+        end
+        object btLaunch: TLabel
+          Align = Top
+          Cursor = crHandPoint
+          StyledSettings = [Family]
+          HitTest = True
+          Margins.Left = 7.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 7.000000000000000000
+          Margins.Bottom = 4.000000000000000000
+          Position.X = 7.000000000000000000
+          Position.Y = 35.000000000000000000
+          Size.Width = 612.000000000000000000
+          Size.Height = 17.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 14.000000000000000000
+          TextSettings.Font.StyleExt = {04040000000000000004000000}
+          TextSettings.FontColor = claBlue
+          Text = 'Launch the VersaTiles editor to copy and paste a style'#10
+          TabOrder = 1
+          OnClick = btLaunchClick
+        end
+      end
+    end
+  end
+end
